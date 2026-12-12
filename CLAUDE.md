@@ -25,7 +25,7 @@ Every commit auto-bumps the patch version in `package.json` and `package-lock.js
 
 Node 24 (`engines.node: ^24.0.0`). The load-bearing versions: React 19.3, React Router 8.5 (`react-router` + `@react-router/dev`), Vite 8.4, Vitest 5.1 + jsdom 31, TypeScript 7.0, oxlint 1.97, Tailwind 4.3 (`tailwindcss` + `@tailwindcss/vite`), Zod 4.6, axios 1.22, Luxon 3.7, `@sentry/react` 11.27. Testing Library (`react` 16.3, `jest-dom` 8, `user-event` 14.6). `sass-embedded` compiles `app/index.scss`; `simple-git` 4 powers `scripts/env-vars.mjs` (named `simpleGit` import — v4 has no default export). `@types/node` is deliberately held on the 24 line (in both `package.json` files) to track `engines.node` — don't bump it to 26 while the runtime is Node 24. shadcn's runtime deps are `@radix-ui/react-label`, `@radix-ui/react-slot`, `class-variance-authority`, `clsx`, `tailwind-merge`, `tw-animate-css`, `lucide-react`.
 
-`cdk-deploy/` has its own `package.json` (installed separately): `aws-cdk` 2.x, `react-app-cdk-deploy` from GitHub, and `tsx` — not `ts-node`, which needs the removed TS compiler API.
+`cdk-deploy/` has its own `package.json` (installed separately): `aws-cdk` 2.x, `react-app-cdk-deploy` from GitHub, and `tsx` — not `ts-node`, which needs the removed TS compiler API. Its `.npmrc` sets `allow-git=root`: npm 12 refuses git dependencies by default (`EALLOWGIT`), which would break `npm ci` there. Keep it.
 
 The dependency list is kept minimal — every runtime dependency is imported by `app/` or required by the build. `@dnd-kit/*`, `classnames` and `@react-router/node` were removed as unused; `@react-router/node` is still resolvable transitively via `@react-router/dev`. Use `cn` from `~/lib/utils` rather than reintroducing `classnames`.
 

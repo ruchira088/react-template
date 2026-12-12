@@ -122,7 +122,7 @@ Every runtime dependency above is either imported by `app/` or required by the b
 
 ### `cdk-deploy/`
 
-Separate `package.json`, installed independently: `aws-cdk` `^2.1150.0`, `react-app-cdk-deploy` (`github:ruchira088/react-app-cdk-deploy#v1`), plus `tsx` `^4.23.15`, `typescript` `^7.0.2` and `@types/node` `^24.19.5` as dev dependencies. It runs `tsx` rather than `ts-node` because TypeScript 7 removed the classic compiler API.
+Separate `package.json`, installed independently: `aws-cdk` `^2.1150.0`, `react-app-cdk-deploy` (`github:ruchira088/react-app-cdk-deploy#v1`), plus `tsx` `^4.23.15`, `typescript` `^7.0.2` and `@types/node` `^24.19.5` as dev dependencies. It runs `tsx` rather than `ts-node` because TypeScript 7 removed the classic compiler API. `cdk-deploy/.npmrc` sets `allow-git=root` so npm 12, which blocks git dependencies by default, can install `react-app-cdk-deploy`.
 
 ## Toolchain notes
 
