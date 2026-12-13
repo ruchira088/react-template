@@ -13,7 +13,7 @@ updates:
           - minor
           - patch
     ignore:
-      # @types/node tracks engines.node (24), not the latest Node release.
+      # @types/node tracks engines.node (26), not the latest Node release.
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
     commit-message:
