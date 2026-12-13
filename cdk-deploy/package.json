@@ -11,13 +11,13 @@
     "deploy": "npm run build && npm run cdk-deploy"
   },
   "devDependencies": {
-    "@types/node": "^24.19.5",
+    "@types/node": "^26.6.12",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   },
   "dependencies": {
     "aws-cdk": "^2.1150.0",
-    "react-app-cdk-deploy": "github:ruchira088/react-app-cdk-deploy#v1"
+    "react-app-cdk-deploy": "github:ruchira088/react-app-cdk-deploy#v2"
   },
   "allowScripts": {
     "github:ruchira088/react-app-cdk-deploy": true,

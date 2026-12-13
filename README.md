@@ -1,6 +1,6 @@
 # react-template
 
-Personal starting point for new React SPAs hosted under `ruchij.com`. Mirrors the structure of `video-downloader-front-end`: React 19 + React Router 8 (SPA, no SSR) on Node 24, Vite 8, Vitest 5, TypeScript 7, oxlint, Tailwind CSS v4 + shadcn/ui, Sentry, Axios + Zod 4, auth/unauth layout split, Ansible playbooks for build artefacts and Docker, multi-stage GitHub Actions pipeline, and CDK deployment via the `react-app-cdk-deploy` library.
+Personal starting point for new React SPAs hosted under `ruchij.com`. Mirrors the structure of `video-downloader-front-end`: React 19 + React Router 8 (SPA, no SSR) on Node 26, Vite 8, Vitest 5, TypeScript 7, oxlint, Tailwind CSS v4 + shadcn/ui, Sentry, Axios + Zod 4, auth/unauth layout split, Ansible playbooks for build artefacts and Docker, multi-stage GitHub Actions pipeline, and CDK deployment via the `react-app-cdk-deploy` library.
 
 ## Using this template
 
@@ -84,7 +84,7 @@ This is on by default so the template is demo-able with no extra setup. Once you
 
 ## Dependencies
 
-Requires Node **24** (`engines.node: ^24.0.0`). Versions are the ranges declared in `package.json`; update this section whenever they change.
+Requires Node **26**, the current LTS (`engines.node: ^26.0.0`). Versions are the ranges declared in `package.json`; update this section whenever they change.
 
 ### Runtime
 
@@ -118,11 +118,11 @@ Every runtime dependency above is either imported by `app/` or required by the b
 | `@testing-library/react`, `@testing-library/jest-dom`, `@testing-library/user-event` | `^16.3.3`, `^8.0.0`, `^14.6.15` | component tests (`tests/setup.ts`) |
 | `sass-embedded` | `^1.109.0` | compiles `app/index.scss` |
 | `simple-git` | `^4.3.0` | `scripts/env-vars.mjs` reads branch/commit |
-| `@types/node`, `@types/react`, `@types/react-dom`, `@types/luxon` | `^24.19.5`, `^19.3.3`, `^19.3.0`, `^3.7.6` | type definitions |
+| `@types/node`, `@types/react`, `@types/react-dom`, `@types/luxon` | `^26.6.12`, `^19.3.3`, `^19.3.0`, `^3.7.6` | type definitions |
 
 ### `cdk-deploy/`
 
-Separate `package.json`, installed independently: `aws-cdk` `^2.1150.0`, `react-app-cdk-deploy` (`github:ruchira088/react-app-cdk-deploy#v1`), plus `tsx` `^4.23.15`, `typescript` `^7.0.2` and `@types/node` `^24.19.5` as dev dependencies. It runs `tsx` rather than `ts-node` because TypeScript 7 removed the classic compiler API. `cdk-deploy/.npmrc` sets `allow-git=root` so npm 12, which blocks git dependencies by default, can install `react-app-cdk-deploy`.
+Separate `package.json`, installed independently: `aws-cdk` `^2.1150.0`, `react-app-cdk-deploy` (`github:ruchira088/react-app-cdk-deploy#v2`, the Node 26+ line; `#v1` stays on Node 22/24), plus `tsx` `^4.23.15`, `typescript` `^7.0.2` and `@types/node` `^26.6.12` as dev dependencies. It runs `tsx` rather than `ts-node` because TypeScript 7 removed the classic compiler API. `cdk-deploy/.npmrc` sets `allow-git=root` so npm 12, which blocks git dependencies by default, can install `react-app-cdk-deploy`.
 
 ## Toolchain notes
 
