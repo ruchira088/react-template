@@ -36,6 +36,6 @@
         - name: Upload production bundle to S3
           amazon.aws.s3_object:
             bucket: react-template-bundles.ruchij.com
-            object: "{{ git_branch }}/{{ git_commit }}/client.zip"
+            object: "{{ git_branch_raw }}/{{ git_commit }}/client.zip"
             src: ../build/client.zip
             mode: put
