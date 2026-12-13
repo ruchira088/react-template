@@ -1,0 +1,69 @@
+name: Clean up branch environment
+
+# Destroys a branch's dev stack (ReactTemplateFrontEndStack-<branch>) when the
+# branch is deleted, e.g. after its PR is merged.
+on: delete
+
+concurrency:
+  group: deploy-to-refs/heads/${{ github.event.ref }}
+  cancel-in-progress: false
+
+jobs:
+  destroy-dev-stack:
+    name: Destroy dev stack
+    runs-on: ubuntu-latest
+
+    # `delete` workflows run on the default branch, so GITHUB_REF_NAME is main.
+    # The deleted branch comes from the event and is passed as DEPLOY_BRANCH.
+    # Dependabot branches never get a dev stack (see build-pipeline.yml).
+    if: >-
+      github.event.ref_type == 'branch' &&
+      github.event.ref != 'main' &&
+      !startsWith(github.event.ref, 'dependabot/')
+
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up NodeJS
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          aws-region: ap-southeast-2
+          role-session-name: react-template-dev-cleanup
+          role-to-assume: "arn:aws:iam::365562660444:role/github_iam_role"
+
+      - name: Install deploy dependencies
+        run: npm ci
+        working-directory: cdk-deploy
+
+      # Resolve the stack name first and refuse anything that isn't a branch
+      # stack. react-app-cdk-deploy lowercases and strips punctuation, so a
+      # branch like "Staging" or "staging/" maps to the staging stack. The
+      # production stack is also termination-protected, but don't rely on it.
+      - name: Destroy branch stack
+        working-directory: cdk-deploy
+        env:
+          DEPLOY_BRANCH: ${{ github.event.ref }}
+        run: |
+          STACKS=$(npx cdk list 2>/dev/null | grep '^ReactTemplateFrontEndStack' || true)
+          if [ "$(printf '%s\n' "$STACKS" | grep -c .)" != "1" ]; then
+            echo "::error::Expected exactly one stack for branch '$DEPLOY_BRANCH', got: $STACKS"
+            exit 1
+          fi
+          case "$STACKS" in
+            ReactTemplateFrontEndStack|ReactTemplateFrontEndStack-staging)
+              echo "::error::Branch '$DEPLOY_BRANCH' resolves to protected stack $STACKS; refusing to destroy it."
+              exit 1
+              ;;
+          esac
+          echo "Destroying $STACKS"
+          npx cdk destroy "$STACKS" --force

@@ -152,5 +152,8 @@ npm run ci:checks      # typecheck + lint + test:coverage
 
 1. Push to any branch -> `transpile-and-test` runs.
 2. On success -> bundle uploaded to S3, Docker image pushed to ghcr.
-3. Branch != `main` -> deploys to a per-branch subdomain via CDK.
+3. Branch != `main` -> deploys to a per-branch subdomain via CDK. Dependabot branches (`dependabot/*`) skip this step.
 4. Branch == `main` -> deploys to staging, then production (gated on GitHub environment), then creates a GitHub release.
+5. Branch deleted -> `cleanup-branch-environment.yml` destroys that branch's stack. It refuses anything that resolves to the staging or production stack.
+
+The bundle is uploaded under the raw branch name (`<branch>/<commit>/client.zip`, slashes and all), because that's the key `react-app-cdk-deploy` reads. Docker tags use the sanitized branch name instead.

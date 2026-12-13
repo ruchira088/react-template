@@ -13,6 +13,15 @@
     | sed -E 's/-$//'
   register: git_branch_output
 
+# The unsanitized branch name, for the S3 bundle key. react-app-cdk-deploy
+# looks the bundle up under the raw branch (GITHUB_REF_NAME, falling back to
+# git), so the key must not be sanitized: a branch like
+# dependabot/npm_and_yarn/vite-8.4.2 would otherwise never match.
+- name: Get the raw git branch name
+  command: git rev-parse --abbrev-ref HEAD
+  register: git_branch_raw_output
+
 - set_fact:
     git_commit: "{{ git_commit_output.stdout }}"
     git_branch: "{{ git_branch_output.stdout }}"
+    git_branch_raw: "{{ lookup('env', 'GITHUB_REF_NAME') | default(git_branch_raw_output.stdout, true) }}"

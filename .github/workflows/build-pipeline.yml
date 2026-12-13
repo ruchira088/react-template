@@ -138,7 +138,10 @@ jobs:
     needs:
       - upload-bundle
 
-    if: github.ref != 'refs/heads/main'
+    # Dependabot branches skip the per-branch preview: a CloudFront stack per
+    # dependency bump isn't worth it, and CI plus the staging deploy after
+    # merge already cover them.
+    if: github.ref != 'refs/heads/main' && !startsWith(github.ref_name, 'dependabot/')
 
     concurrency:
       group: deploy-to-${{ github.ref }}
@@ -151,6 +154,11 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
+
+      - name: Set up NodeJS
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
 
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v6
@@ -189,6 +197,11 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
 
+      - name: Set up NodeJS
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v6
         with:
@@ -225,6 +238,11 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
+
+      - name: Set up NodeJS
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
 
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v6
