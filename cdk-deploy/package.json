@@ -17,7 +17,7 @@
   },
   "dependencies": {
     "aws-cdk": "^2.1150.0",
-    "react-app-cdk-deploy": "github:ruchira088/react-app-cdk-deploy#v2"
+    "react-app-cdk-deploy": "github:ruchira088/react-app-cdk-deploy#v2.0.1"
   },
   "allowScripts": {
     "github:ruchira088/react-app-cdk-deploy": true,
