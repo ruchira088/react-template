@@ -12,11 +12,11 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
-    "tsx": "^4.23.15",
-    "typescript": "^7.0.2"
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
   },
   "dependencies": {
-    "aws-cdk": "^2.1150.0",
+    "aws-cdk": "^2.1151.0",
     "react-app-cdk-deploy": "github:ruchira088/react-app-cdk-deploy#v2"
   },
   "allowScripts": {
