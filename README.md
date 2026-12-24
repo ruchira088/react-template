@@ -91,18 +91,18 @@ Requires Node **26**, the current LTS (`engines.node: ^26.0.0`). Versions are th
 | Package | Version | Used for |
 | --- | --- | --- |
 | `react`, `react-dom` | `^19.3.1` | — |
-| `react-router` | `^8.5.4` | SPA routing (`app/routes.ts`) |
-| `isbot` | `^5.2.5` | not imported by app code, but **required** — `react-router typegen` re-adds it to `package.json` if it's missing |
-| `@radix-ui/react-label`, `@radix-ui/react-slot` | `^2.1.20`, `^1.5.3` | primitives behind the shadcn `label` / `button` |
+| `react-router` | `^8.5.5` | SPA routing (`app/routes.ts`) |
+| `isbot` | `^5.2.6` | not imported by app code, but **required** — `react-router typegen` re-adds it to `package.json` if it's missing |
+| `@radix-ui/react-label`, `@radix-ui/react-slot` | `^2.1.21`, `^1.5.4` | primitives behind the shadcn `label` / `button` |
 | `class-variance-authority` | `^0.7.1` | variant definitions in `app/components/ui/button.tsx` |
 | `clsx`, `tailwind-merge` | `^2.1.1`, `^3.7.3` | the `cn` helper in `app/lib/utils.ts` |
 | `tailwindcss`, `@tailwindcss/vite` | `^4.3.5` | styling; no `tailwind.config.*` |
-| `tw-animate-css` | `^1.4.0` | imported at the top of `app/app.css` |
-| `lucide-react` | `^1.91.0` | icons |
-| `axios` | `^1.22.0` | `app/services/http/HttpClient.ts` |
+| `tw-animate-css` | `^1.5.0` | imported at the top of `app/app.css` |
+| `lucide-react` | `^1.96.0` | icons |
+| `axios` | `^1.23.0` | `app/services/http/HttpClient.ts` |
 | `zod` | `^4.6.7` | API schemas in `app/models/` |
 | `luxon` | `^3.7.2` | `DateTime` / `Duration` in `app/types/Zod.ts` and `app/utils/Formatter.ts` |
-| `@sentry/react` | `^11.27.0` | `app/services/Sentry.ts`, error capture in `app/root.tsx` |
+| `@sentry/react` | `^11.29.0` | `app/services/Sentry.ts`, error capture in `app/root.tsx` |
 
 Every runtime dependency above is either imported by `app/` or required by the build. `@dnd-kit/*`, `classnames` and `@react-router/node` were removed as unused — add `@dnd-kit` back if a project needs drag-and-drop, and reach for `cn` (`clsx` + `tailwind-merge`) rather than reinstalling `classnames`. `@react-router/node` is still installed transitively by `@react-router/dev`, so nothing needs it declared here.
 
@@ -110,19 +110,19 @@ Every runtime dependency above is either imported by `app/` or required by the b
 
 | Package | Version | Used for |
 | --- | --- | --- |
-| `@react-router/dev` | `^8.5.4` | dev server, typegen, `react-router build` |
-| `vite` | `^8.4.2` | bundler (`vite.config.ts`) |
-| `typescript` | `^7.0.2` | native (Go) `tsc` — see [Toolchain notes](#toolchain-notes) |
-| `oxlint` | `^1.97.0` | linting (`.oxlintrc.json`) |
-| `vitest`, `@vitest/coverage-v8`, `jsdom` | `^5.1.2`, `^5.1.2`, `^31.2.0` | tests + coverage in a DOM environment |
+| `@react-router/dev` | `^8.5.5` | dev server, typegen, `react-router build` |
+| `vite` | `^8.4.6` | bundler (`vite.config.ts`) |
+| `typescript` | `^7.1.2` | native (Go) `tsc` — see [Toolchain notes](#toolchain-notes) |
+| `oxlint` | `^1.99.0` | linting (`.oxlintrc.json`) |
+| `vitest`, `@vitest/coverage-v8`, `jsdom` | `^5.1.2`, `^5.1.2`, `^31.3.0` | tests + coverage in a DOM environment |
 | `@testing-library/react`, `@testing-library/jest-dom`, `@testing-library/user-event` | `^16.3.3`, `^8.0.0`, `^14.6.15` | component tests (`tests/setup.ts`) |
-| `sass-embedded` | `^1.109.0` | compiles `app/index.scss` |
+| `sass-embedded` | `^1.109.0` | compiles `app/index.scss`; held on 1.x because Vite 8.4's peer range is `^1.70.0` |
 | `simple-git` | `^4.3.0` | `scripts/env-vars.mjs` reads branch/commit |
-| `@types/node`, `@types/react`, `@types/react-dom`, `@types/luxon` | `^26.6.12`, `^19.3.3`, `^19.3.0`, `^3.7.6` | type definitions |
+| `@types/node`, `@types/react`, `@types/react-dom`, `@types/luxon` | `^26.6.12`, `^19.3.4`, `^19.3.0`, `^3.7.6` | type definitions |
 
 ### `cdk-deploy/`
 
-Separate `package.json`, installed independently: `aws-cdk` `^2.1150.0`, `react-app-cdk-deploy` (`github:ruchira088/react-app-cdk-deploy#v2`, the Node 26+ line; `#v1` stays on Node 22/24), plus `tsx` `^4.23.15`, `typescript` `^7.0.2` and `@types/node` `^26.6.12` as dev dependencies. It runs `tsx` rather than `ts-node` because TypeScript 7 removed the classic compiler API. `cdk-deploy/.npmrc` sets `allow-git=root` so npm 12, which blocks git dependencies by default, can install `react-app-cdk-deploy`.
+Separate `package.json`, installed independently: `aws-cdk` `^2.1152.0`, `react-app-cdk-deploy` (`github:ruchira088/react-app-cdk-deploy#v2`, the Node 26+ line; `#v1` stays on Node 22/24), plus `tsx` `^4.23.16`, `typescript` `^7.1.2` and `@types/node` `^26.6.12` as dev dependencies. It runs `tsx` rather than `ts-node` because TypeScript 7 removed the classic compiler API. `cdk-deploy/.npmrc` sets `allow-git=root` so npm 12, which blocks git dependencies by default, can install `react-app-cdk-deploy`.
 
 ## Toolchain notes
 
